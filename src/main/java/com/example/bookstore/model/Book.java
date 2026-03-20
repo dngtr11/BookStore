@@ -20,6 +20,8 @@ import java.util.Date;
 @Table(name = "book")
 public class Book extends PersistableEntity<Long> {
     @Id
+    @GeneratedValue(generator = "id")
+    @Column(name = "id")
     private Long id;
     private String code;
     private String name;
@@ -29,4 +31,13 @@ public class Book extends PersistableEntity<Long> {
     private Date publicationDate; // ngày xuất bản
     private Long authorId; // id tác giả
     private Long categoryId; // id thể loại
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public boolean isNew() {
+        return id == 1L;
+    }
 }

@@ -23,4 +23,13 @@ public class Category extends PersistableEntity<Long> {
     private String code;
     private String name;
     private String description;
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    @Override
+    public boolean isNew() {
+        return id == 1L;
+    }
 }
